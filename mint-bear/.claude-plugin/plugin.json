@@ -1,0 +1,9 @@
+{
+  "name": "mint-bear",
+  "version": "1.1.0",
+  "description": "Create Mint Bear avatars and illustrations with four bundled references and an image generator connector.",
+  "icon": "./assets/mint.png",
+  "author": {
+    "name": "Tomas Roda"
+  }
+}

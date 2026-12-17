@@ -1,0 +1,20 @@
+{
+  "name": "nothumancode-plugins",
+  "interface": {
+    "displayName": "Nothumancode Plugins"
+  },
+  "plugins": [
+    {
+      "name": "mint-bear",
+      "source": {
+        "source": "local",
+        "path": "./mint-bear"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creativity"
+    }
+  ]
+}

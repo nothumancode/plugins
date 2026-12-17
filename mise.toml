@@ -1,9 +1,0 @@
-[tools]
-gh = { version = "latest", lazy = true }
-jq = { version = "latest", lazy = true }
-
-[settings]
-experimental = true
-color = true
-color_theme = "catppuccin"
-install_layout = "identity"

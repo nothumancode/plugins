@@ -1,0 +1,14 @@
+{
+  "name": "nothumancode-plugins",
+  "owner": {
+    "name": "Tomas Roda"
+  },
+  "description": "Plugins from nothumancode/plugins, including Mint Bear for generating mascot artwork.",
+  "plugins": [
+    {
+      "name": "mint-bear",
+      "source": "./mint-bear",
+      "description": "Create Mint Bear avatars and illustrations with four bundled references and an image generator connector."
+    }
+  ]
+}

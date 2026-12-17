@@ -5,7 +5,9 @@ description: "Create, edit or restyle images of Mint Bear, the fluffy mint-green
 
 # Mint Bear
 
-Use the image generation tool to make the requested artwork. The four PNGs in `assets/` travel with this skill. Resolve them from the directory containing this file, even when the working directory is somewhere else.
+Use an image generator tool that accepts reference images. In Claude Code, use the tool provided by a connector. If no suitable tool is available, ask the user to add a connector that enables this skill. Wait for the tool before generating the image.
+
+The four PNGs in `assets/` travel with this skill. Resolve them from the directory containing this file, even when the working directory is somewhere else.
 
 ## Pick the visual references
 
@@ -17,7 +19,7 @@ Start with [Mint’s face](assets/mint.png). Add the most relevant example below
 | Font Crafter, or an avatar holding an object in each paw | [Font Crafter](assets/font-crafter.png) | Prop placement and material detail. The plum knit, fountain pen and letter A belong to the typographer. |
 | Whole bear, action, scene or sticker | [Seated Mint](assets/pose.png) | Large head, tiny round body, short limbs, mitten paws, pale pads and three toe beans per visible sole. Pose and sparkles can change. |
 
-Open the selected PNGs with the image viewer. **Attach them to the image tool as visual inputs** for a reference-based edit. Where supported, pass their resolved absolute paths in `referenced_image_paths`. Merely naming the files in a prompt loses the likeness. If a host exposes the skill through a resource reader, use its local installation or attach the actual image resources. If no image input is possible, explain what is missing before offering a text-only approximation.
+Inspect the selected PNGs. **Attach them to the image generator as visual inputs** using the tool’s supported attachment format. In Codex, use `referenced_image_paths` when available. A filename in the prompt alone does not supply a reference image.
 
 For edits, include the target image and name the parts to preserve. A user’s style example can guide line, texture or colour. A screenshot of another app usually supplies the role, shape and display size. Keep unrelated characters, facial hair, hats, text and interface chrome out of Mint’s design.
 

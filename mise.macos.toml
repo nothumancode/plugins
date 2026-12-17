@@ -1,4 +1,0 @@
-[bootstrap.packages]
-"brew:curl" = "latest"
-"brew:gnupg" = "latest"
-"brew:git" = "latest"
