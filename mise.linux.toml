@@ -1,0 +1,4 @@
+[bootstrap.packages]
+"apt:curl" = "latest"
+"apt:gnupg" = "latest"
+"apt:git" = "latest"

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Mint Bear"
+  short_description: "Create consistent Mint Bear avatars and illustrations"
+  default_prompt: "Use $mint-bear to make a square avatar of Mint as a stargazer with a brass telescope."
+  icon_small: "./assets/mint.png"
+  icon_large: "./assets/mint.png"
+  brand_color: "#65EFA8"
