@@ -33,48 +33,97 @@
             };
           }
         );
+
+      # Installs one plugin through both marketplaces in temporary profiles.
+      # `skills` are directory names under skills/. `files` are paths,
+      # relative to the plugin root, that must be non-empty in both installs.
+      checkPlugin =
+        pkgs:
+        {
+          name,
+          skills,
+          files ? [ ],
+        }:
+        pkgs.runCommand "check-${name}"
+          {
+            nativeBuildInputs = pluginTools pkgs;
+          }
+          ''
+            set -euo pipefail
+            export HOME="$TMPDIR/home"
+            export CODEX_HOME="$HOME/.codex" CLAUDE_CONFIG_DIR="$HOME/.claude"
+            export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+            mkdir -p "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"
+            repo=${self}
+            plugin=${name}@nothumancode-plugins
+
+            codex plugin marketplace add "$repo"
+            codexPath=$(codex plugin add "$plugin" --json | jq -er '.installedPath')
+
+            claude plugin validate --strict "$repo" --json | jq -e '.success'
+            claude plugin validate --strict "$repo/${name}" --json \
+              | jq -e --argjson skills ${
+                lib.escapeShellArg (builtins.toJSON (map (skill: "${name}:${skill}") skills))
+              } '.success and ($skills - .provides.skills == [])'
+            claude plugin marketplace add "$repo" --json
+            claude plugin install "$plugin" --json
+            claudePath=$(claude plugin list --json | jq -er --arg id "$plugin" \
+              '.[] | select(.id == $id and .enabled) | .installPath')
+
+            # Codex installs from plugin.json. If the plugin also ships
+            # .codex-plugin/plugin.json, that copy must agree as well.
+            manifests=("$codexPath/plugin.json" "$claudePath/.claude-plugin/plugin.json")
+            if [ -e "$codexPath/.codex-plugin/plugin.json" ]; then
+              manifests+=("$codexPath/.codex-plugin/plugin.json")
+            fi
+            jq -es --arg name ${name} \
+              'all(.name == $name and .version != null) and (map(.version) | unique | length == 1)' \
+              "''${manifests[@]}"
+            for path in "$codexPath" "$claudePath"; do
+              for skill in ${lib.escapeShellArgs skills}; do
+                test -s "$path/skills/$skill/SKILL.md"
+              done
+              for file in ${lib.escapeShellArgs files}; do
+                test -s "$path/$file"
+              done
+              diff -r "$repo/${name}/skills" "$path/skills"
+            done
+            touch "$out"
+          '';
     in
     {
       checks = forEachSupportedSystem (
         { pkgs, ... }:
         {
-          mint-bear =
-            pkgs.runCommand "check-mint-bear"
-              {
-                nativeBuildInputs = pluginTools pkgs;
-              }
-              ''
-                set -euo pipefail
-                export HOME="$TMPDIR/home"
-                export CODEX_HOME="$HOME/.codex" CLAUDE_CONFIG_DIR="$HOME/.claude"
-                export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
-                mkdir -p "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"
-                repo=${self}
-                plugin=mint-bear@nothumancode-plugins
+          mint-bear = checkPlugin pkgs {
+            name = "mint-bear";
+            skills = [ "mint-bear" ];
+            files = map (image: "skills/mint-bear/assets/${image}.png") [
+              "mint"
+              "pose"
+              "maestro"
+              "font-crafter"
+            ];
+          };
 
-                codex plugin marketplace add "$repo"
-                codexPath=$(codex plugin add "$plugin" --json | jq -er '.installedPath')
-
-                claude plugin validate --strict "$repo" --json | jq -e '.success'
-                claude plugin validate --strict "$repo/mint-bear" --json \
-                  | jq -e '.success and (.provides.skills | index("mint-bear:mint-bear") != null)'
-                claude plugin marketplace add "$repo" --json
-                claude plugin install "$plugin" --json
-                claudePath=$(claude plugin list --json | jq -er --arg id "$plugin" \
-                  '.[] | select(.id == $id and .enabled) | .installPath')
-
-                jq -es '.[0].name == .[1].name and .[0].version != null and .[0].version == .[1].version' \
-                  "$codexPath/plugin.json" "$claudePath/.claude-plugin/plugin.json"
-                for path in "$codexPath" "$claudePath"; do
-                  skill="$path/skills/mint-bear"
-                  test -s "$skill/SKILL.md"
-                  for image in mint pose maestro font-crafter; do
-                    test -s "$skill/assets/$image.png"
-                  done
-                  diff -r "$repo/mint-bear/skills" "$path/skills"
-                done
-                touch "$out"
-              '';
+          itslop = checkPlugin pkgs {
+            name = "itslop";
+            skills = [
+              "humanize"
+              "review"
+              "write"
+            ];
+            files = [
+              "assets/icon.svg"
+              "skills/humanize/references/repairs.md"
+              "skills/humanize/examples/revisions.md"
+              "skills/review/references/patterns.md"
+              "skills/review/references/evidence.md"
+              "skills/review/examples/reviews.md"
+              "skills/write/references/voice.md"
+              "skills/write/examples/drafts.md"
+            ];
+          };
         }
       );
 

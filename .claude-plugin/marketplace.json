@@ -9,6 +9,11 @@
       "name": "mint-bear",
       "source": "./mint-bear",
       "description": "Create Mint Bear avatars and illustrations with four bundled references and an image generator connector."
+    },
+    {
+      "name": "itslop",
+      "source": "./itslop",
+      "description": "Write, review and revise prose for a particular reader. Find formulaic phrasing, explain what it costs and preserve the writer’s voice, meaning and evidence."
     }
   ]
 }
