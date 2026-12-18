@@ -1,12 +1,12 @@
-# itslop
+# Humanize
 
 Use the model in your session to draft, review or revise prose. The plugin adds no scripts, model calls, hooks or servers of its own.
 
 | Pick a skill | Codex | Claude Code |
 | --- | --- | --- |
-| [Write](skills/write/SKILL.md) | `$itslop:write` | `/itslop:write` |
-| [Review](skills/review/SKILL.md) | `$itslop:review` | `/itslop:review` |
-| [Humanize](skills/humanize/SKILL.md) | `$itslop:humanize` | `/itslop:humanize` |
+| [Write](skills/write/SKILL.md) | `$humanize:write` | `/humanize:write` |
+| [Review](skills/review/SKILL.md) | `$humanize:review` | `/humanize:review` |
+| [Revise](skills/revise/SKILL.md) | `$humanize:revise` | `/humanize:revise` |
 
 ## Brief the writer
 
@@ -30,4 +30,4 @@ A review points to exact passages and explains their effect. The model can retur
 
 Ask for a critique followed by clean copy if you want both. Name the file and request an in-place edit if that is the intended result. Check the final text for any change in meaning before sharing it.
 
-[Editing guide](skills/humanize/references/repairs.md) · [Worked revisions](skills/humanize/examples/revisions.md)
+[Editing guide](skills/revise/references/repairs.md) · [Worked revisions](skills/revise/examples/revisions.md)

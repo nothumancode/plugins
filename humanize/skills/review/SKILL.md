@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Review prose for AI-sounding language, generic reasoning, unclear grammar, tone, rhythm and loss of voice. Use for editorial feedback, a second opinion or a request to flag slop in a draft, article, story, email or Markdown file. Leave the draft intact. For a requested full revision use humanize. Excludes code review."
+description: "Review prose for AI-sounding language, generic reasoning, unclear grammar, tone, rhythm and loss of voice. Use for editorial feedback, a second opinion or a request to flag slop in a draft, article, story, email or Markdown file. Leave the draft intact. For a requested full revision use revise. Excludes code review."
 ---
 
 # Give an editor’s reading

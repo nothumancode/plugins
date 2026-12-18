@@ -1,5 +1,5 @@
 ---
-name: humanize
+name: revise
 description: "Revise, humanise, edit or rewrite an existing draft, including another agent’s output. Remove formulaic AI prose and improve clarity while preserving meaning, speaker, register and constraints. Use for a clean revision or a critique followed by a revision. For feedback alone use review."
 ---
 

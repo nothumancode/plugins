@@ -1,11 +1,11 @@
 {
-  "name": "itslop",
+  "name": "humanize",
   "version": "1.0.0",
   "description": "Write, review and revise prose for a particular reader. Find formulaic phrasing, explain what it costs and preserve the writer’s voice, meaning and evidence.",
   "author": {
-    "name": "itslop contributors"
+    "name": "Tomas Roda"
   },
-  "repository": "https://github.com/thehumanworks/itslop",
+  "repository": "https://github.com/nothumancode/plugins",
   "keywords": [
     "writing",
     "editing",
@@ -15,10 +15,10 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "itslop",
+    "displayName": "Humanize",
     "shortDescription": "Write and edit in your voice",
     "longDescription": "Draft from notes, ask for an editor’s reading or revise an existing text. Check the argument, rhythm and grammar against the reader’s needs. Keep quotations, facts and distinctive turns of phrase intact.",
-    "developerName": "itslop contributors",
+    "developerName": "Tomas Roda",
     "category": "Productivity",
     "capabilities": [
       "Interactive"

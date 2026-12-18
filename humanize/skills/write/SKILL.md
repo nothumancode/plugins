@@ -1,6 +1,6 @@
 ---
 name: write
-description: "Draft original prose from a brief, notes, facts, an exchange or an authorised fictional premise. Use for messages, proposals, explanations, articles, scenes and dialogue that should sound natural and fit a speaker. Use this when the requested piece is new, including a reply based on existing text. For editing an existing draft, use humanize."
+description: "Draft original prose from a brief, notes, facts, an exchange or an authorised fictional premise. Use for messages, proposals, explanations, articles, scenes and dialogue that should sound natural and fit a speaker. Use this when the requested piece is new, including a reply based on existing text. For editing an existing draft, use revise."
 ---
 
 # Write for this occasion

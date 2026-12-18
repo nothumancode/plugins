@@ -106,17 +106,17 @@
             ];
           };
 
-          itslop = checkPlugin pkgs {
-            name = "itslop";
+          humanize = checkPlugin pkgs {
+            name = "humanize";
             skills = [
-              "humanize"
               "review"
+              "revise"
               "write"
             ];
             files = [
               "assets/icon.svg"
-              "skills/humanize/references/repairs.md"
-              "skills/humanize/examples/revisions.md"
+              "skills/revise/references/repairs.md"
+              "skills/revise/examples/revisions.md"
               "skills/review/references/patterns.md"
               "skills/review/references/evidence.md"
               "skills/review/examples/reviews.md"

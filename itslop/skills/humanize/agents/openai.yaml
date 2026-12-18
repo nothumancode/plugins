@@ -1,4 +1,0 @@
-interface:
-  display_name: "Humanize a draft"
-  short_description: "Revise formulaic prose while preserving meaning and voice."
-  default_prompt: "Use $itslop:humanize to revise this draft in the writer’s own voice. Return only the edited text."

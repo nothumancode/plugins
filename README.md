@@ -34,6 +34,6 @@ Start a new chat and ask for an image.
 
 ## Check a local change
 
-Run `nix flake check` from the repository root. It installs Mint Bear and itslop through both marketplaces in temporary profiles, checks that each plugin's manifests agree on name and version, and compares the installed skills and bundled files against the source. It uses neither account credentials nor image generation.
+Run `nix flake check` from the repository root. It installs Mint Bear and Humanize through both marketplaces in temporary profiles, checks that each plugin's manifests agree on name and version, and compares the installed skills and bundled files against the source. It uses neither account credentials nor image generation.
 
 Both marketplaces point to [the same skill](mint-bear/skills/mint-bear/SKILL.md). When releasing a change, update the version in both [the Codex manifest](mint-bear/plugin.json) and [the Claude Code manifest](mint-bear/.claude-plugin/plugin.json).

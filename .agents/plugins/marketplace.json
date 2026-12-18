@@ -17,10 +17,10 @@
       "category": "Creativity"
     },
     {
-      "name": "itslop",
+      "name": "humanize",
       "source": {
         "source": "local",
-        "path": "./itslop"
+        "path": "./humanize"
       },
       "policy": {
         "installation": "AVAILABLE",
