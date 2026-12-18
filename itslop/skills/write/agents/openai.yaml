@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write from a brief"
+  short_description: "Turn notes into prose for a particular reader and occasion."
+  default_prompt: "Use $itslop:write to turn these notes into a message that fits the reader and the situation."

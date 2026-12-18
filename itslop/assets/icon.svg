@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Two lines of type with an editor’s insertion mark">
+  <rect width="128" height="128" rx="26" fill="#123D40"/>
+  <path d="M25 32h78M25 56h24m29 0h25M25 91h18m40 0h20" fill="none" stroke="#F9F3DA" stroke-width="9" stroke-linecap="round"/>
+  <path d="M48 100l16-38 16 38" fill="none" stroke="#FCA072" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

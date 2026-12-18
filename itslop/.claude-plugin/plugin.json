@@ -1,0 +1,16 @@
+{
+  "name": "itslop",
+  "version": "1.0.0",
+  "description": "Write, review and revise prose for a particular reader. Find formulaic phrasing, explain what it costs and preserve the writer’s voice, meaning and evidence.",
+  "author": {
+    "name": "itslop contributors"
+  },
+  "repository": "https://github.com/thehumanworks/itslop",
+  "keywords": [
+    "writing",
+    "editing",
+    "voice",
+    "prose",
+    "humanize"
+  ]
+}
