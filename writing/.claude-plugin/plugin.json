@@ -1,0 +1,15 @@
+{
+  "name": "writing",
+  "version": "1.0.0",
+  "description": "Write cover letters in your own voice and edit prose for clarity while keeping the facts intact.",
+  "author": {
+    "name": "Tomas Roda"
+  },
+  "keywords": [
+    "writing",
+    "humanizer",
+    "cover-letters",
+    "editing"
+  ],
+  "repository": "https://github.com/nothumancode/plugins"
+}

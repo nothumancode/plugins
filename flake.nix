@@ -109,8 +109,8 @@
             ];
           };
 
-          job-search = checkPlugin pkgs {
-            name = "job-search";
+          writing = checkPlugin pkgs {
+            name = "writing";
             skills = [
               "write-cover-letters"
               "humanizer"

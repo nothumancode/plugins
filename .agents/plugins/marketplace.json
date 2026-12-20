@@ -17,10 +17,10 @@
       "category": "Creativity"
     },
     {
-      "name": "job-search",
+      "name": "writing",
       "source": {
         "source": "local",
-        "path": "./job-search"
+        "path": "./writing"
       },
       "policy": {
         "installation": "AVAILABLE",

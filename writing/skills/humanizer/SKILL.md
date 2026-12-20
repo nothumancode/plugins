@@ -1,16 +1,16 @@
 ---
 name: humanizer
-description: Edit CVs, cover letters and application answers to remove formulaic language while preserving the applicant’s voice and facts.
+description: Humanize prose and remove formulaic language from emails, articles, reports, applications and other drafts. Preserve the writer’s voice and facts.
 license: MIT
 ---
 
 # Humanizer
 
-Use this skill when the applicant asks for an editing pass. Keep dates, names, numbers, technical terms and the applicant’s level of responsibility accurate. Never add personal experiences or opinions to make prose sound more natural. Respect the employer’s rules for application answers.
+Use this skill when the user asks for more natural writing. Preserve names, dates, numbers, technical terms, quotations and who did what. Never add personal experiences or opinions to make prose sound more natural. Respect the employer’s rules for application answers.
 
 ## Working with drafts
 
-Read the supplied text or file and any voice samples first. If the user asks for a file edit, change only the relevant passages and show what changed. Otherwise return the rewrite in the conversation. For a finished letter or a form answer, return only the final text unless the user asks for editorial notes.
+Read the supplied text or file and any voice samples first. If the user asks for a file edit, change only the relevant passages and show what changed. Otherwise return the rewrite in the conversation. For copy-ready text, return only the final text unless the user asks for editorial notes.
 
 ## Your task
 
@@ -59,7 +59,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 ### How to add voice:
 
-**Keep the applicant’s opinions.** If the draft explains why something matters to them, preserve that explanation. If their motivation is missing, ask before adding one.
+**Keep the writer’s opinions.** If the draft explains why something matters to them, preserve that explanation. If their motivation is missing, ask before adding one.
 
 **Vary your rhythm.** Short punchy sentences. Then longer ones that take their time getting where they're going. Mix it up.
 
@@ -69,7 +69,7 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
 
 **Let some mess in.** Perfect structure feels algorithmic. Tangents, asides, and half-formed thoughts are human.
 
-**Be specific about feelings.** Use the applicant’s own account of what excited or concerned them.
+**Be specific about feelings.** Use the writer’s own account of what excited or concerned them.
 
 ### Before (clean but soulless):
 > The experiment produced interesting results. The agents generated 3 million lines of code. Some developers were impressed while others were skeptical. The implications remain unclear.
@@ -606,6 +606,6 @@ Show the final revision. If the user requests an audit, include the draft, a sho
 
 This skill is ported from [blader/humanizer](https://github.com/blader/humanizer) (MIT licensed), which is itself based on [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.
 
-Original author: Siqi Chen ([@blader](https://github.com/blader)). Original repo: https://github.com/blader/humanizer (version 2.5.1). Adapted from the Hermes Agent port for use with job applications in Codex and Claude Code. The original 29 patterns come from the source, and the before/after examples (including the full worked example) are kept as demonstrations. Patterns 30-34 and the "marketing and blog clichés" list added to pattern 7 are Hermes additions and are not part of the upstream source. The skill's own instructional prose has also been lightly edited to follow its own guidance (for example, removing em dashes and negative parallelism from the narration) so the skill models the writing it asks for. Original MIT license preserved in the `LICENSE` file alongside this `SKILL.md`.
+Original author: Siqi Chen ([@blader](https://github.com/blader)). Original repo: https://github.com/blader/humanizer (version 2.5.1). Adapted from the Hermes Agent port for use in Codex and Claude Code. The original 29 patterns come from the source, and the before/after examples (including the full worked example) are kept as demonstrations. Patterns 30-34 and the "marketing and blog clichés" list added to pattern 7 are Hermes additions and are not part of the upstream source. The skill's own instructional prose has also been lightly edited to follow its own guidance (for example, removing em dashes and negative parallelism from the narration) so the skill models the writing it asks for. Original MIT license preserved in the `LICENSE` file alongside this `SKILL.md`.
 
 Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."
