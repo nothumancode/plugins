@@ -17,10 +17,10 @@
       "category": "Creativity"
     },
     {
-      "name": "humanize",
+      "name": "writing",
       "source": {
         "source": "local",
-        "path": "./humanize"
+        "path": "./writing"
       },
       "policy": {
         "installation": "AVAILABLE",

@@ -3,7 +3,7 @@
   "owner": {
     "name": "Tomas Roda"
   },
-  "description": "Plugins from nothumancode/plugins, including Mint Bear for generating mascot artwork.",
+  "description": "Mint Bear for mascot artwork and Writing for cover letters and prose editing.",
   "plugins": [
     {
       "name": "mint-bear",
@@ -11,9 +11,9 @@
       "description": "Create Mint Bear avatars and illustrations with four bundled references and an image generator connector."
     },
     {
-      "name": "humanize",
-      "source": "./humanize",
-      "description": "Write, review and revise prose for a particular reader. Find formulaic phrasing, explain what it costs and preserve the writer’s voice, meaning and evidence."
+      "name": "writing",
+      "source": "./writing",
+      "description": "Write cover letters in your own voice and edit prose for clarity while keeping the facts intact."
     }
   ]
 }

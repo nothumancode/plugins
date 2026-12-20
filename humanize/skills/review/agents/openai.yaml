@@ -1,4 +1,0 @@
-interface:
-  display_name: "Review prose"
-  short_description: "Find formulaic writing and explain the cost to the reader."
-  default_prompt: "Use $humanize:review to look at my draft as an editor. Point to exact passages and keep the draft intact."

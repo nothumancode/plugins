@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer"
+  short_description: "Edit prose while keeping your voice and facts."
+  default_prompt: "Use $writing:humanizer to make this draft sound natural. Preserve my claims and voice."

@@ -4,12 +4,15 @@
 
 ![Mint Bear](mint-bear/assets/mint.png)
 
+[**Writing**](writing/README.md) includes two skills. Write Cover Letters drafts letters from your CV and a vacancy. Humanizer edits emails, articles and other prose while preserving your voice and facts.
+
 ## Codex
 
-Add `nothumancode/plugins` as a marketplace in Codex and select **Mint Bear**, or use the CLI.
+Add the marketplace once, then run the install command for each plugin you want.
 
 ```sh
 codex plugin marketplace add nothumancode/plugins
+codex plugin add writing@nothumancode-plugins
 codex plugin add mint-bear@nothumancode-plugins
 ```
 
@@ -19,6 +22,7 @@ Use a session with image generation and reference image support. If you already 
 
 ```sh
 claude plugin marketplace add nothumancode/plugins
+claude plugin install writing@nothumancode-plugins
 claude plugin install mint-bear@nothumancode-plugins
 ```
 
@@ -26,7 +30,9 @@ Claude Code needs a connector with an image generator tool that accepts referenc
 
 ## Try it
 
-Start a new chat and ask for an image.
+Start a new chat with the plugin enabled.
+
+> Use Writing to write a cover letter based on this job advert and my CV. Match the tone of my writing sample.
 
 > Use Mint Bear to draw a bookshop owner in watercolour, holding a tiny stack of books.
 
@@ -34,6 +40,6 @@ Start a new chat and ask for an image.
 
 ## Check a local change
 
-Run `nix flake check` from the repository root. It installs Mint Bear and Humanize through both marketplaces in temporary profiles, checks that each plugin's manifests agree on name and version, and compares the installed skills and bundled files against the source. It uses neither account credentials nor image generation.
+Run `nix flake check` from the repository root. It installs Mint Bear and Writing through both marketplaces in temporary profiles, checks that each plugin's manifests agree on name and version, and compares the installed skills and bundled files against the source. It uses neither account credentials nor image generation.
 
-Both marketplaces point to [the same skill](mint-bear/skills/mint-bear/SKILL.md). When releasing a change, update the version in both [the Codex manifest](mint-bear/plugin.json) and [the Claude Code manifest](mint-bear/.claude-plugin/plugin.json).
+Both clients use the same skills directory for each plugin. When releasing a change, update the version in the plugin’s `plugin.json`, `.claude-plugin/plugin.json` and, when present, `.codex-plugin/plugin.json`.
