@@ -17,10 +17,10 @@
       "category": "Creativity"
     },
     {
-      "name": "humanize",
+      "name": "job-search",
       "source": {
         "source": "local",
-        "path": "./humanize"
+        "path": "./job-search"
       },
       "policy": {
         "installation": "AVAILABLE",

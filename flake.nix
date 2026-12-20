@@ -57,6 +57,9 @@
             repo=${self}
             plugin=${name}@nothumancode-plugins
 
+            # A deeper SKILL.md can ship in the cache without being discoverable.
+            test "$(find "$repo/${name}/skills" -name SKILL.md | wc -l)" -eq ${toString (builtins.length skills)}
+
             codex plugin marketplace add "$repo"
             codexPath=$(codex plugin add "$plugin" --json | jq -er '.installedPath')
 
@@ -64,7 +67,7 @@
             claude plugin validate --strict "$repo/${name}" --json \
               | jq -e --argjson skills ${
                 lib.escapeShellArg (builtins.toJSON (map (skill: "${name}:${skill}") skills))
-              } '.success and ($skills - .provides.skills == [])'
+              } '.success and ($skills | sort) == (.provides.skills | sort)'
             claude plugin marketplace add "$repo" --json
             claude plugin install "$plugin" --json
             claudePath=$(claude plugin list --json | jq -er --arg id "$plugin" \
@@ -106,22 +109,18 @@
             ];
           };
 
-          humanize = checkPlugin pkgs {
-            name = "humanize";
+          job-search = checkPlugin pkgs {
+            name = "job-search";
             skills = [
-              "review"
-              "revise"
-              "write"
+              "write-cover-letters"
+              "humanizer"
             ];
             files = [
-              "assets/icon.svg"
-              "skills/revise/references/repairs.md"
-              "skills/revise/examples/revisions.md"
-              "skills/review/references/patterns.md"
-              "skills/review/references/evidence.md"
-              "skills/review/examples/reviews.md"
-              "skills/write/references/voice.md"
-              "skills/write/examples/drafts.md"
+              "skills/humanizer/LICENSE"
+              "skills/write-cover-letters/references/letter-voice.md"
+              "skills/write-cover-letters/references/product-leadership.md"
+              "skills/write-cover-letters/references/human-impact.md"
+              "skills/write-cover-letters/references/developer-tools.md"
             ];
           };
         }

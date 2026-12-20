@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer"
+  short_description: "Edit job application drafts while keeping your voice and facts."
+  default_prompt: "Use $job-search:humanizer to make this application answer sound natural. Preserve my claims and level of responsibility."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write cover letters"
+  short_description: "Draft a letter from a vacancy and your experience."
+  default_prompt: "Use $job-search:write-cover-letters to draft a letter for this vacancy using my CV and writing sample."
