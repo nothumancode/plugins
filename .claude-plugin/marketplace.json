@@ -3,7 +3,7 @@
   "owner": {
     "name": "Tomas Roda"
   },
-  "description": "Mint Bear for mascot artwork and Writing for cover letters and prose editing.",
+  "description": "Mint Bear for mascot artwork and Writing for job applications, cover letters and prose editing.",
   "plugins": [
     {
       "name": "mint-bear",
@@ -13,7 +13,7 @@
     {
       "name": "writing",
       "source": "./writing",
-      "description": "Write cover letters in your own voice and edit prose for clarity while keeping the facts intact."
+      "description": "Search for jobs, tailor applications and cover letters in your own voice, and edit prose while keeping the facts intact."
     }
   ]
 }

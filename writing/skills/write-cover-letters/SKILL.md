@@ -1,15 +1,15 @@
 ---
 name: write-cover-letters
-description: Draft, rewrite or shorten a cover letter or introductory application note using the vacancy, the applicant’s experience and their writing samples.
+description: Draft, rewrite or shorten a cover letter, motivation answer or introductory application note using the vacancy, the applicant’s experience and their writing samples.
 ---
 
 # Write cover letters
 
-Start with the vacancy and the applicant’s CV, notes or draft. Ask for missing details only if they would materially change the letter. Follow the employer’s length and authorship rules. Keep a finished letter intact unless the applicant asks for edits. Drafting gives no permission to contact anyone or submit an application.
+Start with the vacancy and the applicant’s CV, notes or draft. Ask for missing details only if they would materially change the letter. Follow the employer’s length and authorship rules, and leave answers that must be unaided to the applicant. Keep a finished letter intact unless the applicant asks for edits. Drafting gives no permission to contact anyone or submit an application, and neither does praise for the draft.
 
 ## Find the applicant’s voice
 
-Read [the voice guide](references/letter-voice.md) and choose the closest example when useful.
+If the applicant has a private profile with their own letters and preferences, read that first and use it in place of the examples below. Otherwise read [the voice guide](references/letter-voice.md) and choose the closest example when useful.
 
 - [Product leadership](references/product-leadership.md) shows how a team works together.
 - [Human impact](references/human-impact.md) connects a technical challenge to the people it affects.
@@ -19,10 +19,13 @@ The applicant’s own samples and instructions take precedence over these illust
 
 ## Draft and check
 
-1. Choose one detail in the vacancy that interests the applicant. Connect it to something they have done or learned. Use the applicant’s evidence for every claim.
-2. Write a fresh letter unless the request calls for a light edit. Keep the opening specific and the close direct. For an application form question, answer it directly without a greeting or signature.
-3. Read the draft aloud for rhythm. Check it against the vacancy, source material and word limit. Remove generic praise and repeated CV details. Check that no names, placeholders or details from another application slipped in.
-4. Return just the finished text unless the applicant asks for commentary. Flag any unresolved placeholders separately before calling a letter ready to send.
+1. Choose one detail in the vacancy that interests the applicant. Connect it to something they have done or learned. Take facts from the current CV and their latest corrections, and use their evidence for every claim.
+2. Write a fresh letter unless the request calls for a light edit. Keep the opening specific. For an application form question, answer it directly without a greeting or signature. Leave salary, availability and declarations to the fields that ask for them.
+3. Say what the applicant led, decided or built and what someone could do as a result. Keep a technology, scale or metric only if it explains the attraction of this role. Phrase principles as what they look for or do. Do not diagnose the employer’s problems from an advert.
+4. Close as a future colleague. Say what they would like to learn or help the team build. Thank the reader once.
+5. Read the draft aloud for rhythm. Check it against the vacancy, source material and word limit. Remove generic praise and repeated CV details. Check that no names, placeholders or details from another application slipped in.
+6. Keep responsibility accurate: who led what, and whether the work was a prototype or a release. Confirm any “always”, “never” or “every” claim with the applicant. If another tool wrote the draft, open each source it says the applicant read and check that it says what the letter claims.
+7. Return just the finished text unless the applicant asks for commentary. For a targeted correction, change only that passage and show it. Flag any unresolved placeholders separately before calling a letter ready to send.
 
 ## Short format
 

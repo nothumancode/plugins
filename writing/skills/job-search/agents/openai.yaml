@@ -1,0 +1,4 @@
+interface:
+  display_name: "Job search"
+  short_description: "Compare roles, tailor a CV and prepare applications."
+  default_prompt: "Use $writing:job-search to review how well this vacancy fits my CV, then draft the application for my approval."

@@ -36,7 +36,7 @@ If the user provides a writing sample (their own previous writing), analyze it b
    - Any recurring phrases or verbal tics
    - How they handle transitions (explicit connectors? Just start the next point?)
 
-2. **Match their voice in the rewrite.** Removing AI patterns is only half of it; swap in patterns from the sample as well. If they write short sentences, do not produce long ones. If they use "stuff" and "things," do not upgrade to "elements" and "components."
+2. **Match their voice in the rewrite.** Give the writer’s explicit corrections priority over the samples, and the samples priority over the generic pattern checks below. Keep characteristic asides, contractions and genuine enthusiasm. Borrow how they reason. Leave their anecdotes and catchphrases where they are. Removing AI patterns is only half of it; swap in patterns from the sample as well. If they write short sentences, do not produce long ones. If they use "stuff" and "things," do not upgrade to "elements" and "components."
 
 3. **When no sample is provided,** fall back to the default behavior (natural, varied, opinionated voice from the PERSONALITY AND SOUL section below).
 
@@ -532,8 +532,8 @@ Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as
    - Uses specific details over vague claims
    - Maintains appropriate tone for context
    - Uses simple constructions (is/are/has) where appropriate
-5. Check for remaining formulaic phrases and revise them.
-6. Compare the revision with the source. Restore any facts, qualifications or distinctive phrasing lost in the edit.
+5. Read the revision aloud. Check for remaining formulaic phrases and revise them.
+6. Compare the revision with the source. Restore any facts, responsibilities, qualifications or distinctive phrasing lost in the edit.
 
 ## Output Format
 

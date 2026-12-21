@@ -1,13 +1,14 @@
 {
   "name": "writing",
-  "version": "1.0.0",
-  "description": "Write cover letters in your own voice and edit prose for clarity while keeping the facts intact.",
+  "version": "1.1.0",
+  "description": "Search for jobs, tailor applications and cover letters in your own voice, and edit prose while keeping the facts intact.",
   "author": {
     "name": "Tomas Roda"
   },
   "keywords": [
     "writing",
     "humanizer",
+    "job-search",
     "cover-letters",
     "editing"
   ],
@@ -15,14 +16,15 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Writing",
-    "shortDescription": "Draft cover letters and edit prose",
-    "longDescription": "Turn a vacancy, your experience and a writing sample into a tailored letter. Use Humanizer to remove formulaic phrasing from emails, articles and other drafts while keeping your voice and meaning.",
+    "shortDescription": "Job applications, letters and prose editing",
+    "longDescription": "Compare vacancies, tailor your CV and prepare applications for your approval. Turn a vacancy, your experience and a writing sample into a tailored letter. Use Humanizer to remove formulaic phrasing from emails, articles and other drafts while keeping your voice and meaning.",
     "developerName": "Tomas Roda",
     "category": "Productivity",
     "capabilities": [
       "Interactive"
     ],
     "defaultPrompt": [
+      "Review how well this vacancy fits my CV and tell me the biggest gap.",
       "Write a cover letter for this vacancy using my CV and writing sample.",
       "Edit my draft for clarity. Keep my voice and all factual claims intact."
     ]

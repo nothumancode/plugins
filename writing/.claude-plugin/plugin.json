@@ -1,13 +1,14 @@
 {
   "name": "writing",
-  "version": "1.0.0",
-  "description": "Write cover letters in your own voice and edit prose for clarity while keeping the facts intact.",
+  "version": "1.1.0",
+  "description": "Search for jobs, tailor applications and cover letters in your own voice, and edit prose while keeping the facts intact.",
   "author": {
     "name": "Tomas Roda"
   },
   "keywords": [
     "writing",
     "humanizer",
+    "job-search",
     "cover-letters",
     "editing"
   ],
