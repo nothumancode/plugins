@@ -4,7 +4,7 @@
 
 ![Mint Bear](mint-bear/assets/mint.png)
 
-[**Writing**](writing/README.md) includes two skills. Write Cover Letters drafts letters from your CV and a vacancy. Humanizer edits emails, articles and other prose while preserving your voice and facts.
+[**Writing**](writing/README.md) includes three skills. Job Search compares vacancies, tailors your CV and prepares applications for your approval. Write Cover Letters drafts letters from your CV and a vacancy. Humanizer edits emails, articles and other prose while preserving your voice and facts.
 
 ## Codex
 
@@ -41,5 +41,7 @@ Start a new chat with the plugin enabled.
 ## Check a local change
 
 Run `nix flake check` from the repository root. It installs Mint Bear and Writing through both marketplaces in temporary profiles, checks that each plugin's manifests agree on name and version, and compares the installed skills and bundled files against the source. It uses neither account credentials nor image generation.
+
+To check a marketplace that Git ignores, such as `private/`, run `nix run .#check-plugins -- ./private`. It reads the files in place, so they stay out of the Nix store.
 
 Both clients use the same skills directory for each plugin. When releasing a change, update the version in the plugin’s `plugin.json`, `.claude-plugin/plugin.json` and, when present, `.codex-plugin/plugin.json`.

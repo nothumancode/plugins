@@ -8,3 +8,7 @@ node_modules
 result
 bin
 dist
+
+# Personal data. This repository is public.
+/private/
+/tmp/

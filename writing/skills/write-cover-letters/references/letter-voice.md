@@ -8,4 +8,6 @@ The three letters here are anonymised adaptations. Details have been changed for
 
 Listen for contractions, sentence length and how directly the applicant expresses enthusiasm. Keep an aside or an exclamation when it sounds like them. If they prefer a quieter tone, follow it. A specific observation usually does more work than a string of compliments.
 
+Decide how much to say by asking what the detail is for. If the point is that a team became more independent, say what they could now do themselves. Service names, languages and throughput figures turn the same observation into a second CV. If the role is about a technical idea, keep the detail that shows why it interests the applicant.
+
 When the applicant supplies examples, let those guide the length. A letter of 150–250 words can fit on one page. Respect the space the employer gives you. Close with an invitation to talk and a simple thank-you. Keep private samples out of attachments.
