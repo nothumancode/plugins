@@ -3,7 +3,7 @@
   "owner": {
     "name": "Tomas Roda"
   },
-  "description": "Mint Bear for mascot artwork and Writing for job applications, cover letters and prose editing.",
+  "description": "Mint Bear for mascot artwork, Writing for job applications, cover letters and prose editing, and Speak for agents that talk.",
   "plugins": [
     {
       "name": "mint-bear",
@@ -14,6 +14,11 @@
       "name": "writing",
       "source": "./writing",
       "description": "Search for jobs, tailor applications and cover letters in your own voice, and edit prose while keeping the facts intact."
+    },
+    {
+      "name": "speak",
+      "source": "./speak",
+      "description": "Agents turn text into natural speech with OpenAI voices in a Modal sandbox and, in Claude Code, play it to you directly."
     }
   ]
 }
