@@ -41,7 +41,7 @@ def script(job, out):
     parts = [p.strip() for p in re.split(r"\n\s*\n", job["text"]) if p.strip()]
     file = f"{out}/{job['name']}.{job.get('format', 'mp3')}"
     lines = ["set -uo pipefail", "source /opt/speak/env.sh", f"mkdir -p {out} /tmp/a && cd /tmp/a",
-             "part() { local n=$1; shift; openai audio speak -o $n.wav \"$@\" >/dev/null && "
+             "part() { local n=${1}; shift; openai audio speak -o $n.wav \"$@\" >/dev/null && "
              "openai audio transcribe --model gpt-transcribe --file $n.wav --transform text -r > $n.txt; }",
              "pids=()"]
     for i, text in enumerate(parts):
@@ -155,7 +155,7 @@ www = pathlib.Path("/tmp/www")
 """
 token = uuid.uuid4().hex
 sb = modal.Sandbox.create(
-    "bash", "-c", 'python3 -c "$0" "$@" && exec python3 -m http.server 8080 -d /tmp/www',
+    "bash", "-c", 'python3 -c "${0}" "$@" && exec python3 -m http.server 8080 -d /tmp/www',
     PAGE, RUN, token, TITLE,
     app=modal.App.lookup("speak"), image=modal.Image.from_name("speak-tts"),
     volumes={"/work": modal.Volume.from_name("speak")}, encrypted_ports=[8080],
@@ -231,7 +231,7 @@ if RESUME:
 else:
     app = modal.App.lookup("speak", create_if_missing=True)
     base = modal.Image.debian_slim().apt_install("curl", "ca-certificates", "git", "xz-utils", "bubblewrap")
-    sb = modal.Sandbox.create("bash", "-c", '(bash -c "$0") > /tmp/build.log 2>&1; echo $? > /tmp/code; sleep infinity',
+    sb = modal.Sandbox.create("bash", "-c", '(bash -c "${0}") > /tmp/build.log 2>&1; echo $? > /tmp/code; sleep infinity',
                               BUILD, app=app, image=base, cpu=4, memory=8192, timeout=1800)
 while time.time() - start < 35 and sb.exec("test", "-f", "/tmp/code").wait():
     time.sleep(2)

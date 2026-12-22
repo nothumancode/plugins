@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "speak",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Agents turn text into natural speech with OpenAI voices in a Modal sandbox and, in Claude Code, play it to you directly.",
   "author": {
     "name": "Tomas Roda"
