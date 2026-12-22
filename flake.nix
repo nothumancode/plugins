@@ -140,6 +140,15 @@
             ];
           };
 
+          speak = checkPlugin pkgs {
+            name = "speak";
+            skills = [ "speak" ];
+            files = [
+              "hooks/hooks.json"
+              "hooks/register.ts"
+            ];
+          };
+
           writing = checkPlugin pkgs {
             name = "writing";
             skills = [

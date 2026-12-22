@@ -1,0 +1,16 @@
+{
+  "name": "speak",
+  "version": "1.0.0",
+  "description": "Agents turn text into natural speech with OpenAI voices in a Modal sandbox and, in Claude Code, play it to you directly.",
+  "author": {
+    "name": "Tomas Roda"
+  },
+  "keywords": [
+    "speech",
+    "text-to-speech",
+    "audio",
+    "voice",
+    "modal"
+  ],
+  "repository": "https://github.com/nothumancode/plugins"
+}
