@@ -146,8 +146,20 @@
             files = [
               "hooks/hooks.json"
               "hooks/register.ts"
+              "mcp.json"
+              "scripts/player.py"
+              "skills/speak/references/other-ways-to-play.md"
+              "skills/speak/references/rebuild-image.md"
+              "skills/speak/references/troubleshooting.md"
             ];
           };
+
+          speak-player = pkgs.runCommand "check-speak-player" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+            # Codex cuts a skill off after 8000 bytes when the user calls it by name.
+            test "$(wc -c < ${self}/speak/skills/speak/SKILL.md)" -le 8000
+            python3 ${self}/speak/scripts/player_test.py
+            touch "$out"
+          '';
 
           writing = checkPlugin pkgs {
             name = "writing";
