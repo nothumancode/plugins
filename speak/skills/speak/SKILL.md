@@ -5,7 +5,7 @@ description: Turn text into natural speech and play it to the user, using OpenAI
 
 # Speak
 
-Runs the `openai` CLI in a Modal sandbox, through the Modal connector's `modal_exec_python` and `modal_exec_bash` tools, and plays the result to the user. The sandbox image, `speak-tts`, holds the CLI and mise. Its audio tools (ffmpeg, ALSA) come from a nix flake that mise's built-in Nix (`mise nix`, from jdix) installed, so there is no separate Nix.
+Runs the `openai` CLI in a Modal sandbox, through the Modal connector's `modal_exec_python` and `modal_exec_bash` tools, and plays the result to the user.
 
 The API key never enters the sandbox. Modal adds it to requests for `api.openai.com` on the way out, and every other destination is blocked. Keep the network policies as they are: attaching the secret with `secrets=[...]` would let anything in the sandbox read the key.
 
@@ -17,7 +17,7 @@ If the Modal tools are not available, say that this skill needs the Modal connec
 2. **Write the words to be heard.** See "Writing for the ear". If the user gave exact text, keep their words.
 3. **Run the script** below with `JOBS` filled in. A short clip takes about 10 seconds. If it prints a `RESUME = ...` line, run it again with that line in place of `RESUME = None`; starting again would pay twice.
 4. **Compare `heard:` with the text.** You can't listen, so the script transcribes each recording. Ignore spelling differences in names and numbers. If words are missing, repeated or changed, shorten the paragraphs or reword the text, and retry once.
-5. **Play it to the user.** In Claude Code, pass the printed `url` to this plugin's `play` tool. Otherwise see "Playing it".
+5. **Play it to the user.** Pass the printed `url` to this plugin's `play` tool.
 6. **Clean up** with `modal_exec_bash`: `modal volume rm -r speak <run>`, using the run ID the script printed. Delete only runs made for this request.
 
 ## Script
@@ -41,7 +41,7 @@ def script(job, out):
     parts = [p.strip() for p in re.split(r"\n\s*\n", job["text"]) if p.strip()]
     file = f"{out}/{job['name']}.{job.get('format', 'mp3')}"
     lines = ["set -uo pipefail", "source /opt/speak/env.sh", f"mkdir -p {out} /tmp/a && cd /tmp/a",
-             "part() { local n=$1; shift; openai audio speak -o $n.wav \"$@\" >/dev/null && "
+             "part() { local n=${1}; shift; openai audio speak -o $n.wav \"$@\" >/dev/null && "
              "openai audio transcribe --model gpt-transcribe --file $n.wav --transform text -r > $n.txt; }",
              "pids=()"]
     for i, text in enumerate(parts):
@@ -105,149 +105,34 @@ elif 0 in codes.values():
 | `speed` | 0.25 to 1.5; the default is 1 |
 | `format` | `mp3` (default) or `wav`. See "Playing it" for when to use `wav` |
 
-One job is one recording. Each paragraph is spoken separately and joined with a short pause, so split long text into paragraphs of a few sentences. Very long or repetitive paragraphs can make the voice lose its place.
+Each paragraph is spoken separately and joined with a short pause, so split long text into paragraphs of a few sentences.
 
-Keep the model as it is. The CLI marks the older speech models (`tts-1`, `gpt-4o-mini-tts`) as deprecated, with shutdown on 6 January 2027.
+Keep the model as it is: OpenAI shuts down `tts-1` and `gpt-4o-mini-tts` on 6 January 2027.
 
 ## Writing for the ear
 
 - Say the point first, in short sentences. For a spoken update, 15 to 30 seconds is plenty (about 40 to 75 words).
-- Leave out markdown, links, code and file paths. Say "the login file", and put the exact path in your written reply.
-- Spell out what could be misread, such as symbols and unusual abbreviations.
+- Leave out markdown, links, code and file paths. Put exact paths in your written reply.
+- Spell out what could be misread.
 - Never put passwords, keys or other secrets in the text.
 
 ## Playing it
 
-Use the first of these that works where you are running. Always give the words in writing too, in a line or two, and don't present the voice as a real person's.
+Always give the words in writing too, in a line or two, and don't present the voice as a real person's.
 
-1. **The `play` tool** (`mcp__speak__play`, from this plugin's mod): call it with `source` set to the clip's `url`. It downloads the clip, plays it, and answers with the path where it saved it. Play clips one at a time, in order. To play one again, pass that path. If the user stopped it, don't start it again unasked.
-   - On macOS it plays MP3 and WAV through the computer's speakers.
-   - In a Linux, Windows or cloud session, only an app that supports it can play the clip, and only a WAV of at most 1 MiB, about 20 seconds. Set `"format": "wav"` on the job and keep it short. The tool can't tell whether the user heard it, so give them the player link too.
-2. **A shell on the user's own computer:** run the printed `curl_example` in a new, empty folder, and play the file with `afplay` on macOS or `ffplay -nodisp -autoexit`, `mpv` or `paplay` on Linux.
-3. **Attaching files:** download the same way and attach the file.
-4. **None of these, or the download is blocked:** run the player script below and give the user the link it prints. If you control a browser that the user can see, open the link there; it starts playing when the page is visible, or when they press play.
+Call the `play` tool (`mcp__speak__play`, from this plugin) with `source` set to the clip's `url`. It downloads the clip, plays it, and answers with the path where it saved it. Play clips one at a time, in order. To play one again, pass that path. If the user stopped it, don't start it again unasked.
+
+- In Codex, it plays on the computer that runs Codex. If a clip is still playing, wait before the next one. Use `stop` when the user asks for quiet.
+- In Claude Code away from a Mac, only an app that supports it plays the clip, and only a WAV of at most 1 MiB, about 20 seconds: set `"format": "wav"`. The tool can't tell whether the user heard it, so give them a player link too.
+
+If there is no such tool, it can't play or download the clip, or Codex runs in the cloud, follow `references/other-ways-to-play.md`: a shell, an attachment or a player link.
 
 Each printed link works once, for 15 minutes. To get another before you clean up, run `modal-volume-url download speak <run>/<name>.mp3` with `modal_exec_bash`.
 
-The player link needs no sign-in, so anyone who has it can listen until it expires. Tell the user when it expires. For private content, use one of the other options, or ask first.
-
-```python
-import uuid
-import modal
-
-RUN, TITLE, HOURS = "run-...", "A short title", 4  # HOURS: at most 24
-
-PAGE = r"""
-import base64, html, pathlib, sys
-run, token, title = sys.argv[1:]
-clips = "".join(
-    f'<h2>{html.escape(f.stem)}</h2><audio controls {"autoplay" if i == 0 else ""} '
-    f'src="data:audio/{"wav" if f.suffix == ".wav" else "mpeg"};base64,{base64.b64encode(f.read_bytes()).decode()}"></audio>'
-    for i, f in enumerate(sorted(pathlib.Path("/work", run).glob("*.*"), key=lambda f: f.stat().st_mtime)))
-www = pathlib.Path("/tmp/www")
-(www / token).mkdir(parents=True)
-(www / "index.html").write_text("")
-(www / token / "index.html").write_text(
-    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-    '<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark">'
-    f'<title>{html.escape(title)}</title><style>body{{font:17px/1.5 system-ui;max-width:36rem;margin:12vh auto;padding:0 1rem}}'
-    f'audio{{width:100%}}h2{{font-size:1rem;margin:2rem 0 .5rem}}</style><h1>{html.escape(title)}</h1>{clips}')
-"""
-token = uuid.uuid4().hex
-sb = modal.Sandbox.create(
-    "bash", "-c", 'python3 -c "$0" "$@" && exec python3 -m http.server 8080 -d /tmp/www',
-    PAGE, RUN, token, TITLE,
-    app=modal.App.lookup("speak"), image=modal.Image.from_name("speak-tts"),
-    volumes={"/work": modal.Volume.from_name("speak")}, encrypted_ports=[8080],
-    outbound_policy=modal.OutboundPolicy(routes=[modal.OutboundRoute.any().block()]),
-    timeout=HOURS * 3600)
-print("listen:", f"{sb.tunnels()[8080].url}/{token}/")
-print("player:", sb.object_id)
-```
-
-The page holds its own copy of the audio, so you can clean up the run once the link opens. The player stops by itself. To stop it early, run `modal.Sandbox.from_id("<player>").terminate()`.
-
 ## When something fails
 
-- **Exit code other than 0:** the CLI's message is printed beside it. Fix the cause before retrying. If OpenAI refused the content, tell the user; don't reword the text to get round the refusal.
-- **401:** the `openai` secret is missing `OPENAI_API_KEY`, or the key is no longer valid. Ask the user to update it in Modal. Never ask for the key in chat.
-- **The connector call timed out:** the sandbox may still have finished. Look for the newest run with `modal volume ls speak` before starting again.
-- **The download is refused with a 403:** this machine's network settings don't allow `*.w.modal.host`. Use the player link, and tell the user that allowing that host makes direct playback and attachments work.
-- **Image `speak-tts` not found:** rebuild it with the script below, in the user's environment. Tell the user first. The same script updates mise and the CLI to their latest versions.
-
-## Rebuilding the image
-
-Takes about a minute. If it prints a `RESUME = ...` line, run it again with that line in place of `RESUME = None`. It publishes `speak-tts` only if every tool ran, including a test tone played through ALSA's null device (a sandbox has no sound card).
-
-```python
-import json, time
-import modal
-
-RESUME = None
-
-BUILD = r"""set -euo pipefail
-curl -fsSL https://mise.run/bash | sh
-ln -sf /root/.local/bin/mise /usr/local/bin/mise
-mise self-update -y --no-plugins --minimum-release-age 0s
-mise use -g github:openai/openai-cli@latest
-ln -sf /root/.local/share/mise/shims/openai /usr/local/bin/openai
-mkdir -p /opt/speak && cd /opt/speak
-cat > mise.toml <<'EOF'
-[settings]
-experimental = true
-EOF
-cat > flake.nix <<'EOF'
-{
-  description = "Audio tools for the speak skill";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-  outputs = { nixpkgs, ... }:
-    let pkgs = nixpkgs.legacyPackages.x86_64-linux;
-    in {
-      devShells.x86_64-linux.default = pkgs.mkShellNoCC {
-        packages = [ pkgs.alsa-lib pkgs.alsa-utils pkgs.ffmpeg-headless ];
-      };
-    };
-}
-EOF
-cat > flake.lock <<'EOF'
-{"nodes": {"nixpkgs": {
-  "locked": {"type": "github", "owner": "NixOS", "repo": "nixpkgs",
-    "rev": "d2459b10f99a84d4807eb2be29a0bb2ff2330323", "lastModified": 1797892221,
-    "narHash": "sha256-prwHy0C0QfNuCFloU3kYw4FWSNToAoMHHJ2wrAoMJSw="},
-  "original": {"type": "github", "owner": "NixOS", "repo": "nixpkgs", "ref": "nixos-26.05"}},
-  "root": {"inputs": {"nixpkgs": "nixpkgs"}}}, "root": "root", "version": 7}
-EOF
-mise trust -y
-mise nix dev -- ffmpeg -version | head -1
-mise env --flake -s bash > env.sh
-source env.sh
-ffmpeg -loglevel error -f lavfi -i sine=d=1 /tmp/t.wav
-aplay -q -D null /tmp/t.wav && rm /tmp/t.wav
-mise --version; openai --version
-"""
-start = time.time()
-if RESUME:
-    sb = modal.Sandbox.from_id(RESUME)
-else:
-    app = modal.App.lookup("speak", create_if_missing=True)
-    base = modal.Image.debian_slim().apt_install("curl", "ca-certificates", "git", "xz-utils", "bubblewrap")
-    sb = modal.Sandbox.create("bash", "-c", '(bash -c "$0") > /tmp/build.log 2>&1; echo $? > /tmp/code; sleep infinity',
-                              BUILD, app=app, image=base, cpu=4, memory=8192, timeout=1800)
-while time.time() - start < 35 and sb.exec("test", "-f", "/tmp/code").wait():
-    time.sleep(2)
-log = sb.exec("bash", "-c", "tail -c 1500 /tmp/build.log; echo; cat /tmp/code").stdout.read()
-print(log)
-if sb.exec("test", "-f", "/tmp/code").wait():
-    print("RESUME =", json.dumps(sb.object_id))
-else:
-    if log.split()[-1] == "0":
-        sb.snapshot_filesystem(ttl=None).publish("speak-tts")
-        print("published speak-tts")
-    sb.terminate()
-```
-
-`env.sh` saves the flake shell's environment, so each clip skips the 10 to 20 seconds that `mise x --flake` spends checking the store. That is safe only while the image holds one flake. To add an audio tool, add it to `packages` and rebuild. To move to newer packages, change `rev`, `lastModified` and `narHash` together, using the values from `mise x github:jdx/jdix -- jdix prefetch --json github:NixOS/nixpkgs/nixos-26.05` (`hash` there is `narHash`). `jdix lock` could not lock this nixpkgs in version 1.1.0, which is why the lock file is written by hand.
+Read `references/troubleshooting.md` before you retry. If the `speak-tts` image is missing, `references/rebuild-image.md` rebuilds it.
 
 ## Use from other skills
 
-Another skill can ask for speech by giving a list of jobs: a name, the text, and a voice or instructions if they matter. Run them all in one call and return the clip links by job name, or play them if the skill is speaking to the user.
+Another skill can give a list of jobs. Run them in one call and return the clip links by job name, or play them if the skill is speaking to the user.

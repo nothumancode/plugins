@@ -6,7 +6,7 @@
 
 [**Writing**](writing/README.md) includes three skills. Job Search compares vacancies, tailors your CV and prepares applications for your approval. Write Cover Letters drafts letters from your CV and a vacancy. Humanizer edits emails, articles and other prose while preserving your voice and facts.
 
-[**Speak**](speak/README.md) lets agents talk to you. It turns text into natural speech with OpenAI voices, run in a Modal sandbox. In Claude Code, a bundled mod plays each clip as soon as it is ready.
+[**Speak**](speak/README.md) lets agents talk to you. It turns text into natural speech with OpenAI voices, run in a Modal sandbox. A bundled tool plays each clip as soon as it is ready, in both Codex and Claude Code.
 
 ## Codex
 
@@ -48,7 +48,7 @@ Start a new chat with the plugin enabled.
 
 Run `nix flake check` from the repository root. It installs every plugin through both marketplaces in temporary profiles, checks that each plugin's manifests agree on name and version, and compares the installed skills and bundled files against the source. It uses neither account credentials nor image or speech generation.
 
-Speak also ships a mod. Run its tests with `claude plugin test speak`.
+Speak also ships a mod for Claude Code and a small MCP server for Codex. Run their tests with `claude plugin test speak` and `python3 speak/scripts/player_test.py`.
 
 To check a marketplace that Git ignores, such as `private/`, run `nix run .#check-plugins -- ./private`. It reads the files in place, so they stay out of the Nix store.
 

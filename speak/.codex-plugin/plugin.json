@@ -1,7 +1,7 @@
 {
   "name": "speak",
-  "version": "1.0.0",
-  "description": "Agents turn text into natural speech with OpenAI voices in a Modal sandbox and, in Claude Code, play it to you directly.",
+  "version": "1.1.0",
+  "description": "Agents turn text into natural speech with OpenAI voices in a Modal sandbox and play it to you directly.",
   "author": {
     "name": "Tomas Roda"
   },
@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "Speak",
     "shortDescription": "Let agents talk to you",
-    "longDescription": "Turn text into natural speech with OpenAI voices, run in a disposable Modal sandbox. Requires the Modal connector and an OpenAI API key stored as a Modal secret. In Claude Code, a bundled mod plays the clip as soon as it is ready.",
+    "longDescription": "Turn text into natural speech with OpenAI voices, run in a disposable Modal sandbox. Requires the Modal connector and an OpenAI API key stored as a Modal secret. A bundled tool plays the clip on your computer as soon as it is ready.",
     "developerName": "Tomas Roda",
     "category": "Productivity",
     "capabilities": [
