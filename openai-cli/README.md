@@ -1,6 +1,6 @@
 # OpenAI CLI
 
-Agents run the [OpenAI CLI](https://github.com/openai/openai-cli) in a disposable [Modal](https://modal.com) sandbox. The plugin has three skills: image generation, speech to text, and text to speech.
+Agents run the [OpenAI CLI](https://github.com/openai/openai-cli) in a disposable [Modal](https://modal.com) sandbox. One skill covers the whole CLI, with extra guidance for images, transcripts and speech.
 
 It works from a computer that is signed in to Modal, and from the Claude app or a cloud agent through the Modal connector.
 
@@ -38,9 +38,16 @@ cat notes.md | uv run openai-cli.py --stdin ask "Summarise this"
 | `-i FILE` | Copies a local file into the sandbox. The command refers to it by name, without the folder |
 | `-o DIR` | Where to save the files the command makes. Existing files are never replaced |
 | `--stdin` | Passes standard input on to the command |
-| `--run NAME`, `--resume SANDBOX` | For the Modal connector. The skills explain them |
+| `--run NAME`, `--resume SANDBOX` | For the Modal connector. The skill explains them |
+| `--notes`, `--add-note TEXT` | Reads or adds to the shared notes, described below |
 
 To use another Modal environment, set `MODAL_ENVIRONMENT`. It needs its own secret and its own `--setup`.
+
+## Notes that agents share
+
+When an agent finds out something the CLI's help doesn't say, it saves a one-line note on the Modal volume. Every later agent reads the notes first, wherever it runs. Agents treat them as hints, and the skill itself changes only when you edit it here.
+
+To prune them, run `uv run openai-cli.py --notes`, then `modal volume rm -e agents openai-cli notes/<file>`. Move the ones worth keeping into `skills/openai-cli/SKILL.md`.
 
 ## Your API key
 

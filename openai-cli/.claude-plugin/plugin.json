@@ -1,6 +1,6 @@
 {
   "name": "openai-cli",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Generate images, transcribe recordings and make speech with the OpenAI CLI in a Modal sandbox.",
   "icon": "./assets/mint.png",
   "author": {

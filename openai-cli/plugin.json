@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "openai-cli",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Generate images, transcribe recordings and make speech with the OpenAI CLI in a Modal sandbox.",
   "author": {
     "name": "Tomas Roda"
@@ -19,7 +19,7 @@
         "composerIcon": "./assets/mint.png",
         "brandColor": "#65EFA8",
         "defaultPrompt": [
-          "Paint a lighthouse at dawn in watercolour.",
+          "Paint a lighthouse at dawn in watercolour with the OpenAI CLI.",
           "Transcribe this recording.",
           "Record a 20-second welcome message in a calm voice."
         ]

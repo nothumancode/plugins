@@ -156,11 +156,7 @@
 
           openai-cli = checkPlugin pkgs {
             name = "openai-cli";
-            skills = [
-              "image-generation"
-              "speech-to-text"
-              "text-to-speech"
-            ];
+            skills = [ "openai-cli" ];
             files = [
               "assets/mint.png"
               "openai-cli.py"

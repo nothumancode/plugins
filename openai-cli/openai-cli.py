@@ -145,6 +145,22 @@ def save(vol: modal.Volume, run: str, file: str, out: pathlib.Path) -> pathlib.P
     return target
 
 
+def add_note(vol: modal.Volume, text: str) -> None:
+    """Keep what an agent learned about the CLI where every other agent can read it."""
+    text = " ".join(text.split())
+    if not 0 < len(text) <= 500:
+        sys.exit("A note is one fact, of at most 500 characters.")
+    path = f"notes/{time.strftime('%Y-%m-%d-%H%M%S', time.gmtime())}-{uuid.uuid4().hex[:4]}.md"
+    with vol.batch_upload() as batch:  # one file for each note, so agents can't overwrite each other
+        batch.put_file(io.BytesIO(text.encode()), path)
+    print("saved", path)
+
+
+def show_notes(vol: modal.Volume) -> None:
+    for file in outputs(vol, "notes", set()):
+        print(f"{file}: {b''.join(vol.read_file(f'notes/{file}')).decode()}")
+
+
 def clean(vol: modal.Volume, run: str) -> None:
     try:
         vol.remove_file(run, recursive=True)
@@ -171,10 +187,12 @@ def main() -> int:
     parser.add_argument("--run", metavar="NAME", help="connector only: use this folder on the volume, "
                         "for example one that inputs were uploaded to")  # fmt: skip
     parser.add_argument("--resume", metavar="SANDBOX", help="connector only: go on waiting for a sandbox")
+    parser.add_argument("--notes", action="store_true", help="print what agents have learned about the CLI")
+    parser.add_argument("--add-note", metavar="TEXT", help="save one fact about the CLI for other agents")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="arguments for openai")
     opts = parser.parse_args()
     args = opts.command[1:] if opts.command[:1] == ["--"] else opts.command
-    if not (opts.setup or opts.resume or args):
+    if not (opts.setup or opts.resume or opts.notes or opts.add_note is not None or args):
         parser.error("give an OpenAI CLI command, such as: images generate --prompt 'A tiny cat'")
     names = [p.name for p in opts.input]
     if len(set(names)) < len(names):
@@ -186,6 +204,13 @@ def main() -> int:
     vol = modal.Volume.from_name(NAME, create_if_missing=True)
     if opts.setup:
         setup(app, vol)
+        return 0
+
+    if opts.add_note is not None:
+        add_note(vol, opts.add_note)
+        return 0
+    if opts.notes:
+        show_notes(vol)
         return 0
 
     code, sb = None, None
