@@ -8,6 +8,8 @@
 
 [**Speak**](speak/README.md) lets agents talk to you. It turns text into natural speech with OpenAI voices, run in a Modal sandbox. A bundled tool plays each clip as soon as it is ready, in both Codex and Claude Code.
 
+[**OpenAI CLI**](openai-cli/README.md) creates and edits images, transcribes recordings and makes speech files. It runs OpenAI's own CLI in a disposable Modal sandbox, from your computer or from a cloud agent with the Modal connector.
+
 ## Codex
 
 Add the marketplace once, then run the install command for each plugin you want.
@@ -17,6 +19,7 @@ codex plugin marketplace add nothumancode/plugins
 codex plugin add writing@nothumancode-plugins
 codex plugin add mint-bear@nothumancode-plugins
 codex plugin add speak@nothumancode-plugins
+codex plugin add openai-cli@nothumancode-plugins
 ```
 
 Use a session with image generation and reference image support. If you already have a private copy of Mint Bear, enable just one copy.
@@ -28,6 +31,7 @@ claude plugin marketplace add nothumancode/plugins
 claude plugin install writing@nothumancode-plugins
 claude plugin install mint-bear@nothumancode-plugins
 claude plugin install speak@nothumancode-plugins
+claude plugin install openai-cli@nothumancode-plugins
 ```
 
 For Mint Bear, Claude Code needs a connector with an image generator tool that accepts reference images. If the tool is missing, the skill asks you to add a connector. You can choose the provider.

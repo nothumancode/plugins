@@ -1,0 +1,4 @@
+interface:
+  display_name: "Text to speech"
+  short_description: "Make a speech recording from text"
+  default_prompt: "Use $openai-cli:text-to-speech to record a 20-second welcome message."

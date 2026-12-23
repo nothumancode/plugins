@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speech to text"
+  short_description: "Transcribe a recording"
+  default_prompt: "Use $openai-cli:speech-to-text to transcribe this recording."

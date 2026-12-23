@@ -1,0 +1,3 @@
+[tools]
+python = { version = "3.13.5", bump = "false", prerelease = "false", auto_update = false }
+uv = { version = "0.14.0", depends = ["python"] }

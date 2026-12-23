@@ -13,7 +13,7 @@ If the Modal tools are not available, say that this skill needs the Modal connec
 
 ## Steps
 
-1. **Pick the environment.** Call `modal_environment_info` and use the environment that holds the `speak-tts` image and `openai` secret (`claude`, unless the user says otherwise).
+1. **Pick the environment.** Call `modal_environment_info` and use the environment that holds the `speak-tts` image and `openai` secret (`agents`, unless the user says otherwise).
 2. **Write the words to be heard.** See "Writing for the ear". If the user gave exact text, keep their words.
 3. **Run the script** below with `JOBS` filled in. A short clip takes about 10 seconds. If it prints a `RESUME = ...` line, run it again with that line in place of `RESUME = None`; starting again would pay twice.
 4. **Compare `heard:` with the text.** You can't listen, so the script transcribes each recording. Ignore spelling differences in names and numbers. If words are missing, repeated or changed, shorten the paragraphs or reword the text, and retry once.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Image generation"
+  short_description: "Create and edit images with GPT Image"
+  default_prompt: "Use $openai-cli:image-generation to paint a lighthouse at dawn in watercolour."
+  icon_small: "./assets/mint.png"
+  icon_large: "./assets/mint.png"
+  brand_color: "#65EFA8"

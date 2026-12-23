@@ -154,6 +154,19 @@
             ];
           };
 
+          openai-cli = checkPlugin pkgs {
+            name = "openai-cli";
+            skills = [
+              "image-generation"
+              "speech-to-text"
+              "text-to-speech"
+            ];
+            files = [
+              "assets/mint.png"
+              "openai-cli.py"
+            ];
+          };
+
           speak-player = pkgs.runCommand "check-speak-player" { nativeBuildInputs = [ pkgs.python3 ]; } ''
             # Codex cuts a skill off after 8000 bytes when the user calls it by name.
             test "$(wc -c < ${self}/speak/skills/speak/SKILL.md)" -le 8000
