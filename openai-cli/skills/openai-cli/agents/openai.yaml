@@ -1,4 +1,0 @@
-interface:
-  display_name: "OpenAI CLI"
-  short_description: "Images, transcripts, speech and the rest of the OpenAI API"
-  default_prompt: "Use $openai-cli:openai-cli to paint a lighthouse at dawn in watercolour."

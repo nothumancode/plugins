@@ -175,15 +175,6 @@
                 touch "$out"
               '';
 
-          openai-cli = checkPlugin pkgs {
-            name = "openai-cli";
-            skills = [ "openai-cli" ];
-            files = [
-              "assets/mint.png"
-              "openai-cli.py"
-            ];
-          };
-
           writing = checkPlugin pkgs {
             name = "writing";
             skills = [

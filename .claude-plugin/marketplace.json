@@ -3,7 +3,7 @@
   "owner": {
     "name": "Tomas Roda"
   },
-  "description": "Create Mint Bear artwork, write and edit prose, design Apple interfaces and run the OpenAI CLI.",
+  "description": "Create Mint Bear artwork, write and edit prose, and design Apple interfaces.",
   "plugins": [
     {
       "name": "mint-bear",
@@ -19,11 +19,6 @@
       "name": "apple-hig",
       "source": "./apple-hig",
       "description": "Design, implement and review interfaces for Apple platforms using the Human Interface Guidelines, worked examples and targeted regression checks."
-    },
-    {
-      "name": "openai-cli",
-      "source": "./openai-cli",
-      "description": "Generate images, transcribe recordings and make speech with the OpenAI CLI in a Modal sandbox."
     }
   ]
 }
