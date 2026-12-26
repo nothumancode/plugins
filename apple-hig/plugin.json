@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apple-hig",
+  "version": "1.0.0",
+  "description": "Design, implement and review interfaces for Apple platforms using the Human Interface Guidelines, worked examples and targeted regression checks.",
+  "author": {
+    "name": "HIG in Practice"
+  },
+  "keywords": [
+    "apple-hig",
+    "swiftui",
+    "accessibility",
+    "ios",
+    "macos",
+    "design"
+  ],
+  "repository": "https://github.com/nothumancode/plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Apple HIG in Practice",
+        "shortDescription": "Design for Apple platforms",
+        "longDescription": "Apply Apple’s Human Interface Guidelines to a feature, screenshot or code change. Select the relevant chapters, adapt the design to the platform and check accessibility, state and recovery. Includes 31 chapters and 30 regression scenarios.",
+        "developerName": "HIG in Practice",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Design a native interface for this feature and explain the key trade-off.",
+          "Review this UI for Apple platform conventions and accessibility without editing code.",
+          "Fix this interaction and verify it across the relevant screen sizes."
+        ],
+        "composerIcon": "./assets/mark.svg",
+        "logo": "./assets/mark.svg"
+      }
+    }
+  }
+}

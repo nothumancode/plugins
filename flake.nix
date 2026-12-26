@@ -95,8 +95,12 @@
               jq -es --arg name "$name" \
                 'all(.name == $name and .version != null) and (map(.version) | unique | length == 1)' \
                 "''${manifests[@]}"
-              diff -r "$repo/$name/skills" "$codexPath/skills"
-              diff -r "$repo/$name/skills" "$claudePath/skills"
+              for installed in "$codexPath" "$claudePath"; do
+                diff -r "$repo/$name/skills" "$installed/skills"
+                if [ -d "$repo/$name/assets" ]; then
+                  diff -r "$repo/$name/assets" "$installed/assets"
+                fi
+              done
               echo "$plugin: ok"
             done
           '';
@@ -140,19 +144,36 @@
             ];
           };
 
-          speak = checkPlugin pkgs {
-            name = "speak";
-            skills = [ "speak" ];
+          apple-hig = checkPlugin pkgs {
+            name = "apple-hig";
+            skills = [ "apple-hig" ];
             files = [
-              "hooks/hooks.json"
-              "hooks/register.ts"
-              "mcp.json"
-              "scripts/player.py"
-              "skills/speak/references/other-ways-to-play.md"
-              "skills/speak/references/rebuild-image.md"
-              "skills/speak/references/troubleshooting.md"
+              "assets/mark.svg"
+              "skills/apple-hig/agents/openai.yaml"
             ];
           };
+
+          apple-hig-guide =
+            pkgs.runCommand "check-apple-hig-guide" { nativeBuildInputs = [ pkgs.python3 ]; }
+              ''
+                cd ${self}/apple-hig/skills/apple-hig
+                # Keep the chapter map and verification steps within Codex's named skill limit.
+                test "$(wc -c < SKILL.md)" -le 8000
+                python3 - <<'PY'
+                import re
+                from pathlib import Path
+
+                guide = Path("SKILL.md").read_text()
+                linked = set(re.findall(r"\]\((references/[^)]+\.md)\)", guide))
+                files = {str(p) for p in Path("references").glob("*.md") if p.stat().st_size}
+                assert linked == files, f"Missing or unlinked references: {linked ^ files}"
+                chapters = sorted(re.findall(r"\]\(references/(\d\d)-", guide))
+                assert chapters == [f"{n:02}" for n in range(1, 32)], chapters
+                cases = sum(p.read_text().count("\n## ") for p in Path("references").glob("cases-*.md"))
+                assert cases == 30, f"Expected 30 regression scenarios, found {cases}"
+                PY
+                touch "$out"
+              '';
 
           openai-cli = checkPlugin pkgs {
             name = "openai-cli";
@@ -162,13 +183,6 @@
               "openai-cli.py"
             ];
           };
-
-          speak-player = pkgs.runCommand "check-speak-player" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-            # Codex cuts a skill off after 8000 bytes when the user calls it by name.
-            test "$(wc -c < ${self}/speak/skills/speak/SKILL.md)" -le 8000
-            python3 ${self}/speak/scripts/player_test.py
-            touch "$out"
-          '';
 
           writing = checkPlugin pkgs {
             name = "writing";

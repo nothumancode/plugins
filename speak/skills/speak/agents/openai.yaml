@@ -1,4 +1,0 @@
-interface:
-  display_name: "Speak"
-  short_description: "Turn text into speech and play it to the user."
-  default_prompt: "Use $speak:speak to say a short summary of what you just did."

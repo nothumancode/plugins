@@ -3,7 +3,7 @@
   "owner": {
     "name": "Tomas Roda"
   },
-  "description": "Mint Bear for mascot artwork, Writing for job applications, cover letters and prose editing, Speak for agents that talk, and OpenAI CLI for images, transcripts and speech.",
+  "description": "Create Mint Bear artwork, write and edit prose, design Apple interfaces and run the OpenAI CLI.",
   "plugins": [
     {
       "name": "mint-bear",
@@ -16,9 +16,9 @@
       "description": "Search for jobs, tailor applications and cover letters in your own voice, and edit prose while keeping the facts intact."
     },
     {
-      "name": "speak",
-      "source": "./speak",
-      "description": "Agents turn text into natural speech with OpenAI voices in a Modal sandbox and, in Claude Code, play it to you directly."
+      "name": "apple-hig",
+      "source": "./apple-hig",
+      "description": "Design, implement and review interfaces for Apple platforms using the Human Interface Guidelines, worked examples and targeted regression checks."
     },
     {
       "name": "openai-cli",

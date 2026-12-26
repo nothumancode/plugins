@@ -1,0 +1,18 @@
+{
+  "name": "apple-hig",
+  "version": "1.0.0",
+  "description": "Design, implement and review interfaces for Apple platforms using the Human Interface Guidelines, worked examples and targeted regression checks.",
+  "author": {
+    "name": "HIG in Practice"
+  },
+  "keywords": [
+    "apple-hig",
+    "swiftui",
+    "accessibility",
+    "ios",
+    "macos",
+    "design"
+  ],
+  "repository": "https://github.com/nothumancode/plugins",
+  "icon": "./assets/mark.svg"
+}

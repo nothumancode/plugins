@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple HIG"
+  short_description: "Design, build and review native Apple interfaces"
+  default_prompt: "Use $apple-hig:apple-hig to improve this interface for its target Apple platforms and verify the most important interaction."
